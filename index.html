@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bloom Reader — Your Cozy Digital Library</title>
+<meta name="description" content="Bloom Reader: a luxurious, cozy reading journal for the books you love." />
+<meta name="theme-color" content="#0B1F3A" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+          display: ['"Cormorant Garamond"', 'serif'],
+          sans: ['Manrope', 'ui-sans-serif', 'system-ui'],
+        },
+        colors: {
+          ocean: { DEFAULT: '#0B1F3A', light: '#132B4D', dark: '#071527' },
+          ice: { DEFAULT: '#D9F1FF', soft: '#EFF9FF' },
+          bloom: { DEFAULT: '#FFB56B', dark: '#F49A45', light: '#FFD4A3' },
+          gold: { DEFAULT: '#E8C97A', soft: '#F3E3BB' },
+        },
+        boxShadow: {
+          glass: '0 8px 32px 0 rgba(11, 31, 58, 0.18)',
+          'glass-lg': '0 20px 60px -10px rgba(11, 31, 58, 0.35)',
+          gold: '0 0 0 1px rgba(232,201,122,0.35), 0 8px 24px -6px rgba(232,201,122,0.35)',
+        },
+        borderRadius: { '4xl': '2rem', '5xl': '2.5rem' },
+        keyframes: {
+          float: { '0%,100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-14px) rotate(3deg)' } },
+          floatSlow: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-24px)' } },
+          drift: { '0%': { transform: 'translate(0,0)' }, '100%': { transform: 'translate(30px,-40px)' } },
+          shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(12px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          popIn: { '0%': { opacity: 0, transform: 'scale(.92)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+        },
+        animation: {
+          float: 'float 6s ease-in-out infinite',
+          floatSlow: 'floatSlow 9s ease-in-out infinite',
+          drift: 'drift 18s ease-in-out infinite alternate',
+          shimmer: 'shimmer 2.5s linear infinite',
+          fadeUp: 'fadeUp .5s cubic-bezier(.16,.84,.44,1) both',
+          popIn: 'popIn .35s cubic-bezier(.16,.84,.44,1) both',
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="stylesheet" href="./css/styles.css" />
+
+<!-- Import map so bare-ish specifiers resolve to a single pinned CDN (esm.sh), keeping React/ReactDOM deduped -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client?deps=react@18.2.0",
+    "react-dom": "https://esm.sh/react-dom@18.2.0?deps=react@18.2.0",
+    "htm": "https://esm.sh/htm@3.1.1",
+    "dexie": "https://esm.sh/dexie@3.2.4",
+    "chart.js/auto": "https://esm.sh/chart.js@4.4.3/auto",
+    "pdfjs-dist": "https://esm.sh/pdfjs-dist@3.11.174/build/pdf.mjs",
+    "epubjs": "https://esm.sh/epubjs@0.3.93"
+  }
+}
+</script>
+</head>
+<body class="font-sans antialiased selection:bg-bloom/40">
+
+<div id="root">
+  <div class="boot-screen">
+    <div class="boot-flower" aria-hidden="true">🌸</div>
+    <p class="boot-text">Blooming your library…</p>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "bloom-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A luxurious, cozy reading journal — no build step required. Just open index.html or serve the folder.",
+  "scripts": {
+    "start": "npx --yes serve . -l 5173"
+  }
+}
